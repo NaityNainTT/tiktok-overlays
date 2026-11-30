@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NaityNainTT | 02 - Charlando TikTok</title>
+<style>
+  :root { --cyan:#1edbff; --violet:#ae4cff; --ice:#e9f8ff; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:100%; height:100%; overflow:hidden; background:transparent; }
+  body { font-family:"Segoe UI",Arial,sans-serif; color:var(--ice); }
+  #scene { width:1080px; height:1920px; position:absolute; top:0; left:0; overflow:hidden;
+    transform-origin:top left; }
+  .backdrop { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .aurora-a { animation:auroraA 11s ease-in-out infinite alternate; transform-origin:50% 0; }
+  .aurora-b { animation:auroraB 15s ease-in-out infinite alternate; transform-origin:50% 0; }
+  @keyframes auroraA { from { opacity:.22;transform:translateX(-40px) skewX(-4deg) } to { opacity:.42;transform:translateX(80px) skewX(4deg) } }
+  @keyframes auroraB { from { opacity:.25;transform:translateX(60px) } to { opacity:.43;transform:translateX(-55px) } }
+  .neon-top { position:absolute; inset:0 0 auto; height:7px; background:linear-gradient(90deg,#ad3dff,#22f4ff 50%,#ac3dff);
+    box-shadow:0 0 26px #25c4ffb8; }
+  .top-left { position:absolute;top:57px;left:58px;display:flex;align-items:center;gap:11px;
+    border:1.8px solid var(--cyan);border-radius:999px;padding:13px 23px;
+    background:#06152cda;box-shadow:0 0 20px #18caff59,inset 0 0 18px #3e6fa52a;
+    font-size:19px;font-weight:800;letter-spacing:3.1px; }
+  .top-left .star { color:#75ecff;font-size:21px; }
+  .top-right { position:absolute; top:49px;right:71px;text-align:right; }
+  .top-right .name { font-weight:900;font-style:italic;font-size:41px;letter-spacing:.8px;
+    text-shadow:0 0 14px #45c5f477,0 4px 0 #05142a; }
+  .top-right .desc { font-weight:700;letter-spacing:6px;font-size:14px;color:#91dfff;margin-top:8px; }
+  .rule { position:absolute; top:168px;left:57px;width:1806px;height:2px;
+    background:linear-gradient(90deg,transparent,#35bfff79,#c95cff9b,transparent); }
+  .cam { position:absolute;left:95px;top:249px;width:1130px;height:618px;
+    border:4px solid var(--cyan);border-radius:20px;pointer-events:none;
+    box-shadow:0 0 0 2px #894affb3,0 0 23px #1dcdff93,inset 0 0 22px #25d9ff63;
+    animation:frameGlow 5s ease-in-out infinite alternate; }
+  @keyframes frameGlow { from{filter:drop-shadow(0 0 3px #21d3ff)}to{filter:drop-shadow(0 0 8px #b34aff)} }
+  .cam-label { position:absolute;left:124px;top:227px;border:2px solid var(--cyan);border-radius:8px;
+    background:#061228f5;padding:10px 23px;letter-spacing:3.5px;font-size:17px;font-weight:900;
+    box-shadow:0 0 15px #18baff75; }
+  .cam .corner { position:absolute;width:35px;height:35px;border:5px solid var(--violet); }
+  .corner.tl {left:-6px;top:-6px;border-right:0;border-bottom:0;border-radius:17px 0 0 0;}
+  .corner.tr {right:-6px;top:-6px;border-left:0;border-bottom:0;border-radius:0 17px 0 0;}
+  .corner.bl {left:-6px;bottom:-6px;border-right:0;border-top:0;border-radius:0 0 0 17px;}
+  .corner.br {right:-6px;bottom:-6px;border-left:0;border-top:0;border-radius:0 0 17px 0;}
+  .cam-symbol {position:absolute;left:631px;top:853px;font-size:30px;color:#d5fbff;
+    text-shadow:0 0 15px #2cecff;pointer-events:none;}
+  .chat-frame {position:absolute;left:1271px;top:249px;width:554px;height:618px;
+    border:3px solid var(--violet);border-radius:18px;
+    box-shadow:0 0 22px #a64cff67,inset 0 0 21px #9934ff1c;pointer-events:none; }
+  .chat-title {position:absolute;left:1272px;top:251px;width:550px;height:64px;border-radius:15px 15px 0 0;
+    background:linear-gradient(100deg,#0c1d43f5,#211442e8);padding:20px 25px;
+    font-size:20px;letter-spacing:3px;font-weight:900; }
+  .chat-title span{color:#62e9ff;margin-right:10px;}
+  .chat-rule {position:absolute;left:1293px;top:322px;width:510px;height:1px;
+    background:linear-gradient(90deg,#bd70ff99,transparent);pointer-events:none;}
+  .dock {position:absolute;top:920px;left:50%;transform:translateX(-50%);
+    display:flex;gap:18px;justify-content:center;align-items:stretch;}
+  .stat {width:286px;min-height:89px;border-radius:13px;
+    background:linear-gradient(130deg,#0a1f40e6,#15102deb);
+    border:2px solid var(--cyan);box-shadow:0 0 14px #12bfff50,inset 0 0 18px #1ebfff22;
+    padding:16px;text-align:center;letter-spacing:2px;font-size:14px;font-weight:900; }
+  .stat:nth-child(2){border-color:#9f65ff;box-shadow:0 0 15px #ae4cff50;}
+  .stat strong {display:block;font-size:19px;letter-spacing:1.4px;color:#fff;margin-top:7px;}
+  .stat .ico {color:#90efff;margin-right:6px;}
+  .bottom-line {position:absolute;left:0;bottom:0;height:5px;width:100%;background:linear-gradient(90deg,#7a48ff,#17daff,#aa43ff);
+    box-shadow:0 0 24px #17cdff99;}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;}}
+
+  /* Composición vertical 1080 × 1920. Huecos de cámara y chat alineados con la máscara SVG. */
+  .top-left {top:132px;left:88px;padding:12px 20px;font-size:20px;letter-spacing:2px;}
+  .top-right {top:119px;right:88px;}
+  .top-right .name {font-size:46px;}
+  .top-right .desc {font-size:17px;letter-spacing:4px;}
+  .rule {top:212px;left:88px;width:904px;}
+  .cam {left:88px;top:256px;width:904px;height:512px;}
+  .cam-label {left:118px;top:234px;font-size:20px;letter-spacing:3px;}
+  .cam-symbol {left:50%;top:750px;transform:translateX(-50%);font-size:34px;}
+  .chat-frame {left:88px;top:816px;width:904px;height:510px;}
+  .chat-title {left:91px;top:819px;width:898px;height:72px;font-size:25px;padding:20px 26px;}
+  .chat-rule {left:116px;top:898px;width:848px;}
+  .dock {top:1370px;gap:15px;width:904px;}
+  .stat {width:calc((100% - 30px)/3);min-height:100px;font-size:17px;letter-spacing:1.5px;padding:16px 8px;}
+  .stat strong {font-size:22px;}
+  .bottom-line {height:7px;}
+  .footer-brand {position:absolute;top:1512px;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:23px;font-size:18px;font-weight:700;letter-spacing:4px;color:#a5c9e0;}
+  .footer-brand::before,.footer-brand::after {content:'';height:3px;width:110px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),transparent);box-shadow:0 0 12px #1edbff88;}
+</style>
+</head>
+<body>
+<div id="scene">
+  <!-- Escenario translúcido con huecos REALES (alfa 0) para cámara y chat de OBS -->
+  <svg class="backdrop" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0%" stop-color="#060b1c"/><stop offset="55%" stop-color="#11193d"/><stop offset="100%" stop-color="#061024"/>
+      </linearGradient>
+      <radialGradient id="purple"><stop offset="0%" stop-color="#7925ac" stop-opacity=".50"/>
+        <stop offset="100%" stop-color="#7925ac" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cyan"><stop offset="0%" stop-color="#19d9e9" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#19d9e9" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mountain"><stop offset="0%" stop-color="#7899cd"/><stop offset="22%" stop-color="#293e77"/>
+        <stop offset="100%" stop-color="#060b1c"/></linearGradient>
+      <mask id="show-outside"><rect width="1080" height="1920" fill="white"/>
+        <rect x="92" y="260" width="896" height="504" rx="13" fill="black"/>
+        <rect x="92" y="904" width="896" height="418" rx="11" fill="black"/>
+      </mask>
+    </defs>
+    <g mask="url(#show-outside)">
+      <rect width="1080" height="1920" fill="url(#sky)"/>
+      <ellipse cx="340" cy="270" rx="650" ry="680" fill="url(#purple)"/>
+      <ellipse cx="930" cy="760" rx="600" ry="750" fill="url(#cyan)"/>
+      <path class="aurora-a" d="M-120 24Q170 210 480 65T1100 110" fill="none" stroke="#44e6d6" stroke-width="66" opacity=".28"/>
+      <path class="aurora-b" d="M-120 140Q240 -20 510 155T1200 140" fill="none" stroke="#be51fe" stroke-width="56" opacity=".28"/>
+      <g opacity=".35" fill="#d9f7ff">
+        <circle cx="141" cy="92" r="2"/><circle cx="376" cy="203" r="2"/><circle cx="658" cy="71" r="2"/>
+        <circle cx="888" cy="84" r="1.6"/><circle cx="55" cy="560" r="2"/><circle cx="1024" cy="780" r="2"/>
+        <circle cx="35" cy="1120" r="2"/><circle cx="1042" cy="1450" r="2"/><circle cx="270" cy="1570" r="2"/>
+        <circle cx="745" cy="1610" r="2"/><circle cx="934" cy="1550" r="1.8"/><circle cx="470" cy="1630" r="1.8"/>
+      </g>
+      <path d="M0 1920V1670L132 1600L235 1740L385 1558L520 1740L680 1630L800 1750L935 1575L1080 1700V1920Z"
+            fill="#1a315e" opacity=".7"/>
+      <path d="M0 1920V1780L120 1700L250 1840L380 1650L540 1830L670 1730L790 1850L940 1660L1080 1810V1920Z"
+            fill="url(#mountain)"/>
+      <path d="M380 1650L342 1710L382 1693L407 1712L425 1701ZM940 1660L898 1720L938 1705L962 1726L978 1700ZM670 1730L641 1768L673 1756L690 1776L706 1766Z"
+            fill="#a4cfff" opacity=".7"/>
+    </g>
+  </svg>
+  <div class="neon-top"></div>
+  <div class="top-left"><span class="star">✦</span>GAMING LIVE</div>
+  <div class="top-right"><div class="name">NaityNainTT</div><div class="desc">CHARLANDO · TIKTOK</div></div>
+  <div class="rule"></div>
+  <div class="cam"><div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div></div>
+  <div class="cam-label">CÁMARA EN DIRECTO</div>
+  <div class="cam-symbol">❄</div>
+  <div class="chat-frame"></div>
+  <div class="chat-title"><span>◆</span>CHAT EN DIRECTO</div>
+  <div class="chat-rule"></div>
+  <div class="dock">
+    <div class="stat"><span class="ico">♡</span>ÚLTIMO SEGUIDOR</div>
+    <div class="stat"><span class="ico">✦</span>ÚLTIMA SUB</div>
+    <div class="stat"><span class="ico">◆</span>ÚLTIMO REGALO</div>
+  </div>
+  <div class="footer-brand">NAITYNAINTT · TIKTOK</div>
+  <div class="bottom-line"></div>
+</div>
+<script>
+(function() {
+  const el=document.getElementById("scene");
+  function scale(){el.style.transform="scale("+Math.min(innerWidth/1080,innerHeight/1920)+")";}
+  window.addEventListener("resize",scale);scale();
+})();
+</script>
+</body>
+</html>
